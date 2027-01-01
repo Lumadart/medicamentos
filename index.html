@@ -2062,7 +2062,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && pi
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-if (API_URL.includes('COLE_AQUI')) {
+if (API_URL.includes('https://script.google.com/macros/s/AKfycbygi4DMEklucoLk_H2q8SPpUq-h3Y-r52xIy5zKFYcW95G6CPohunB_8MKD0q7L2Wje/exec')) {
   mostrarLogin('Falta colar a URL do Apps Script no index.html (linha API_URL).');
 } else if (pin) {
   $('#app').hidden = false;
