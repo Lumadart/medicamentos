@@ -3223,14 +3223,18 @@
       } catch (e) {const err = new Error('rede'); err.tipo = 'rede'; throw err;}
       const txt = await r.text();
       try {return JSON.parse(txt);}
-      catch (e) {const err = new Error('resposta'); err.tipo = 'resposta'; err.status = r.status; throw err;}
+      catch (e) {
+        const err = new Error('resposta'); err.tipo = 'resposta'; err.status = r.status;
+        err.detalhe = txt.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 150);
+        throw err;
+      }
     }
 
     // Explica o que deu errado (internet, resposta do Apps Script ou erro do próprio app)
     function motivoErro(e) {
       console.error(e);
       if (e && e.tipo === 'rede') return 'Sem conexão com o servidor. Verifique a internet, a URL do Apps Script (API_URL) e se a implantação está com acesso para “Qualquer pessoa”.';
-      if (e && e.tipo === 'resposta') return 'O Apps Script respondeu algo inesperado. Confira se a implantação foi atualizada (Nova versão) e se o código não tem erro.';
+      if (e && e.tipo === 'resposta') return 'O Apps Script respondeu algo inesperado. Confira se a implantação foi atualizada (Nova versão) e se o código não tem erro.' + (e.detalhe ? ' O Google respondeu: “' + e.detalhe + '”' : '');
       return 'Erro no app: ' + (e && e.message ? e.message : e);
     }
 
